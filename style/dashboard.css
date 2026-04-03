@@ -1,0 +1,65 @@
+*{
+    padding: 0px;
+    margin: 0px;
+}
+
+@font-face {
+    font-family: "Lazydog";
+    src: url(../property/Lazydog.otf);
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    display: flex;
+    font-family: "Lazydog";
+    justify-content: space-between;
+    align-items: center;
+    background-color: #00b9bf;
+    height: 90px;
+    padding: 0 25px;
+}
+
+.profile-picture img {
+    width: 60px;
+    border-radius: 50%;
+}
+
+.title {
+    font-size: 20px;
+}
+
+.create {
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    border-radius: 36px;
+    flex: 1;
+    flex-direction: column;
+}
+
+.create-btn {
+    width: 133px;
+    height: 133px;
+    background-color: #5ce1e6;
+    border-radius: 36px;
+    border: none;
+    color: white;
+    font-size: 60px;
+    font-weight: 300;
+    cursor: pointer;
+}
+
+.create-btn:hover {
+    background-color: #00b9bf;
+}
+
+.create span {
+    font-family: "Alata";
+    font-size: 24px;
+    margin-top: 60px;
+}

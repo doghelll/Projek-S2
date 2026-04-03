@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule</title>
+<link rel="stylesheet" href="style/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Viga&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #4e92c7;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    width: 500px;
+    height: 550px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    font-family: "Alata";
+}
+
+.days {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.days span {
+    opacity: 0.5;
+}
+
+#currentDay {
+    font-weight: bold;
+}
+
+#content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.meal {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+.generate-btn {
+    padding: 10px 20px;
+    background: #00b9bf;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    font-family: "Alata";
+}
+
+#mealCount {
+    border: none;
+    outline: none;
+    font-family: "Alata";
+    text-align: center;
+}
+
+.input::after {
+    content: "";
+    display: block;
+    background-color: #00b9bf;
+    width: 150px;
+    border-radius: 5px;
+    height: 3px;
+    margin: 5px auto 0;
+}
+
+.prev-next {
+    background-color: #00b9bf;
+    width: 60px;
+    height: 30px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: "Alata";
+}
+
+.meal-input {
+    margin: 10px 0;
+    padding: 10px;
+    text-align: center;
+    width: 100%;
+    border-radius: 15px;
+    border: 1px solid black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="days">
+        <span id="prevDay"></span>
+        <h2 id="currentDay"></h2>
+        <span id="nextDay"></span>
+    </div>
+
+    <div id="content"></div>
+
+    <div class="buttons">
+        <button class="prev-next" onclick="prev()">Back</button>
+        <button class="prev-next" onclick="next()">Next</button>
+    </div>
+
+</div>
+
+<script>
+let days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+let index = 0;
+
+let schedule = {
+    Monday: null,
+    Tuesday: null,
+    Wednesday: null,
+    Thursday: null,
+    Friday: null,
+    Saturday: null,
+    Sunday: null
+};
+
+let isInputOpen = false;
+
+function render() {
+    let current = days[index];
+
+    document.getElementById("currentDay").innerText = current;
+    document.getElementById("prevDay").innerText = days[(index - 1 + 7) % 7];
+    document.getElementById("nextDay").innerText = days[(index + 1) % 7];
+
+    let content = document.getElementById("content");
+
+    if (schedule[current] === null) {
+        content.innerHTML = `
+            <div class="input">
+            <input class= type="number" id="mealCount" placeholder="How many meals?" min="1">
+            </div>
+            <br><br>
+            <button class="generate-btn" onclick="generate()">Generate</button>
+        `;
+    } else {
+        content.innerHTML = "";
+
+        schedule[current].forEach((item, i) => {
+            let input = document.createElement("input");
+            input.className = "meal-input";
+
+            input.placeholder = (i === schedule[current].length - 1)
+                ? "Workout"
+                : "Meal " + (i + 1);
+
+            input.value = item;
+
+            input.oninput = function() {
+                schedule[current][i] = input.value;
+            };
+
+            content.appendChild(input);
+        });
+    }
+}
+
+function openInput() {
+    isInputOpen = true;
+    render();
+}   
+
+function generate() {
+    let input = document.getElementById("mealCount");
+
+    if (!input) {
+        alert("Input belum muncul 😭");
+        return;
+    }
+
+    let count = parseInt(input.value);
+
+    if (!count || count <= 0) {
+        alert("Masukkan jumlah meal dulu 😭");
+        return;
+    }
+
+    let current = days[index];
+    let meals = [];
+
+    for (let i = 1; i <= count; i++) {
+        meals.push("Meal " + i);
+    }
+
+    meals.push("Workout");
+
+    schedule[current] = meals;
+
+    render();
+}
+
+function next() {
+    index = (index + 1) % 7;
+    render();
+}
+
+function prev() {
+    index = (index - 1 + 7) % 7;
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>

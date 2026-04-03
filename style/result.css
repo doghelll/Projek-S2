@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Lazydog";
+    src: url(../property/Lazydog.otf);
+}
+
+body {
+    background-color: #55E2E9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 900px;
+    font-family: 'Alata';
+}
+
+header {
+    color: white;
+    font-size: 36px;
+    font-family: "Lazydog";
+    margin-top: -160px;
+}
+
+.profile-card {
+    background: white;
+    padding: 20px 60px;
+    border-radius: 20px;
+    display: inline-block;
+    margin: 30px 0;
+}
+
+.nama {
+    font-weight: bold;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    color: black;
+    font-weight: 500;
+}
+
+.space {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 25px;
+    min-width: 220px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.warna {
+    color: #79D7E8;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.unit {
+    color: black;
+    font-size: 32px;
+}
+
+.label {
+    color: #888;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.next {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    padding: 10px 40px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.next:hover {
+    background: grey;
+}

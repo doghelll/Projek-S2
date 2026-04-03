@@ -1,0 +1,124 @@
+*{
+    padding: 0px;
+    margin: 0px;
+}
+
+@font-face {
+    font-family: "Lazydog";
+    src: url(../property/Lazydog.otf);
+}
+
+body {
+    background-color: #AACDDC;
+}
+
+.container {
+    display: flex;
+}
+
+.picture-container {
+    background-color: #5ce1e6;
+    height: 100vh;
+    width: 381.2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.picture-card strong {
+    margin-bottom: 10px;
+    flex: 2;
+	display: flex;
+	flex-direction: column;
+    text-align: center;
+}
+
+.picture-card img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    text-align: center;
+}
+
+.picture-card input {
+    display: none;
+}
+
+.picture-card label {
+    background-color: white;
+    font-family: "Alata";
+    color: black;
+    width: 150px;
+    height: 30px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    margin-top: 20px;
+    border-radius: 15px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.picture-card label:hover{
+    background: grey;
+}
+
+.title {
+    font-family: "Lazydog";
+    text-align: center;
+    justify-content: center;
+    margin-bottom: 84px;
+    margin-top: -18px;
+}
+
+.title h1 {
+    font-size: 46px;
+}
+
+.profile-data {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.input-data {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.input-data input {
+    background-color: white;
+    width: 366.7px;
+    height: 44.8px;
+    border-radius: 25px;
+    border: none;
+    text-align: center;
+}
+
+.input-data label {
+    font-family: "Alata";
+    text-align: center;
+    margin-bottom: -22px;
+}
+
+.next {
+   position: absolute;
+    bottom: 40px;
+    right: 40px;
+    padding: 10px 40px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.next:hover {
+    background: grey;
+}
+
